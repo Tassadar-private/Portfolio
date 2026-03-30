@@ -24,7 +24,7 @@ A full-stack personal life management system integrating seven modules — calen
 
 ---
 
-### [ForgeEye](https://github.com/Tassadar-private/ForgeEye)
+### [ForgeEye](https://github.com/Tassadar-private/Forge_Eye)
 *Flutter · FastAPI · Python · EfficientNet/ViT · Vertex AI · Gemini API · GCP*
 
 A mobile application that helps users dispose of or resell items responsibly. The user photographs an object; the system classifies it via a computer vision model, estimates its condition, and surfaces the nearest suitable disposal point (recycling centre, e-waste facility, or PSZOK). For items still in good condition, the Gemini API generates a ready-to-publish listing for Allegro or OLX. The ML pipeline is designed in three phases — from Google Vision API through user-collected training data to a fully proprietary EfficientNet/ViT model trained on Vertex AI. The backend is built in FastAPI and deployed on GCP Cloud Run.
