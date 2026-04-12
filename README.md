@@ -24,10 +24,10 @@ A full-stack personal life management system integrating seven modules — calen
 
 ---
 
-### [ForgeEye](https://github.com/Tassadar-private/Forge_Eye)
-*Flutter · FastAPI · Python · EfficientNet/ViT · Vertex AI · Gemini API · GCP*
+### [ForgeEye](https://github.com/Tassadar-private/ForgeEye)
+*Flutter · FastAPI · Python · PostgreSQL · ONNX Runtime · Google Vision API · Gemini API · GCP · Docker*
 
-A mobile application that helps users dispose of or resell items responsibly. The user photographs an object; the system classifies it via a computer vision model, estimates its condition, and surfaces the nearest suitable disposal point (recycling centre, e-waste facility, or PSZOK). For items still in good condition, the Gemini API generates a ready-to-publish listing for Allegro or OLX. The ML pipeline is designed in three phases — from Google Vision API through user-collected training data to a fully proprietary EfficientNet/ViT model trained on Vertex AI. The backend is built in FastAPI and deployed on GCP Cloud Run.
+A mobile application that helps users dispose of or resell items responsibly. The user photographs an object; a hybrid ML pipeline classifies it (Google Vision API as teacher, EfficientNet-B0 ONNX model as student), estimates its condition, and surfaces the nearest suitable disposal point using haversine geospatial matching. For reusable items, the Gemini API generates a Polish Allegro/OLX listing. The teacher/student architecture automatically collects Vision API labels as training data, enables side-by-side accuracy comparison, and graduates to zero-cost local inference once the ONNX model is ready. PySpark analytics aggregate scan data to Parquet. Dockerized with GitHub Actions CI (ruff, pytest, flutter analyze).
 
 ---
 
@@ -45,11 +45,11 @@ Developing internal Python tooling to automate data workflows across the departm
 
 **Data & Databases:** PostgreSQL, MySQL, Redis, Pandas, NumPy, OpenPyXL
 
-**ML & AI:** EfficientNet, ViT, Google Vision API, Vertex AI, Gemini API
+**ML & AI:** ONNX Runtime (EfficientNet-B0), Google Vision API, Gemini API
 
-**Infrastructure & DevOps:** GCP (Cloud Run, Cloud SQL, Memorystore, Cloud Storage, Cloud Build), Docker, Celery
+**Infrastructure & DevOps:** GCP (Cloud Run, Cloud SQL, Memorystore, Cloud Storage, Cloud Build), Docker, GitHub Actions CI, Celery
 
-**Tooling:** Git, GitHub, Playwright, BeautifulSoup, Requests, argparse, Tkinter, conda
+**Tooling:** Git, GitHub, Playwright, BeautifulSoup, Requests, PySpark, argparse, Tkinter
 
 ---
 
