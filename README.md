@@ -1,66 +1,88 @@
 # Marek Molenda — Portfolio
 
-**Python Developer · Computer Science Student · Trójmiasto, Poland**
+**ML Developer · Python · Data Engineering** · Computer Science student · Trójmiasto, Poland
+
 📧 marekkajetanmolenda@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/marek-molenda-92364b263/) · 💻 [GitHub](https://github.com/Tassadar-private)
 
 ---
 
-## About Me
+## About
 
-I am a Computer Science student at the Polish-Japanese Academy of Information Technology and a Python developer with a focus on building practical, production-ready software. My work spans full-stack web development, cloud infrastructure, mobile applications, and machine learning — with a consistent emphasis on solving real problems rather than building for its own sake.
+I build Python systems that run unattended in production — data pipelines, ML services and the infrastructure around them. Over the past year I've worked commercially on ETL orchestration and on a production anomaly-detection service, and on my own time I run containerised workloads on AWS and a self-hosted Kubernetes cluster.
 
-I am currently gaining professional experience as an intern in the Real Estate Division at BEST S.A., where I develop internal automation tools using Python. Alongside this, I actively pursue independent projects that allow me to work across the full development lifecycle — from architecture and backend logic through to deployment and infrastructure.
-
-I am seeking opportunities where I can contribute meaningfully to ambitious engineering work while continuing to grow as a developer.
+I'm most interested in the engineering around models: scheduling, monitoring, reliability and knowing when a system — or an AI tool — is confidently wrong.
 
 ---
 
-## Projects
+## Experience
 
-### [Vulkaris Forge](https://github.com/Tassadar-private/Vulkaris-Forge)
-*Python · Django · HTMX · PostgreSQL · Redis · Celery · GCP*
+### ML Developer (internship) — Sprint S.A.
+*August 2026 – present · Gdańsk*
 
-A full-stack personal life management system integrating seven modules — calendar, inventory, fitness tracking, macronutrient planning, recipes, shopping lists, and property/vehicle search — into a single cohesive platform. Notable engineering decisions include a meal-planning engine that matches recipes to daily macro targets, an inventory shortage-detection algorithm with automated notifications, and a Playwright-based scraper for real estate and automotive listings. The entire stack is deployed on GCP using Cloud Run, Cloud SQL, and Memorystore, with CI/CD via Cloud Build.
+- Building a production anomaly-detection service in Python over high-volume AIS vessel-tracking data, surfacing 80–300 anomalies per run.
+- Four detectors on one pipeline: **Isolation Forest** for kinematic anomalies, **DBSCAN** for spatial clustering, an **LSTM autoencoder** for route deviation and a rule-based detector for transmission gaps.
+- Production runtime: scheduled retraining every 24 h, detection every 5 min, model serialisation with joblib, cold-start fallback when no saved model exists.
+- Spatial SQL on a read-only **PostgreSQL + PostGIS** database tuned to existing GiST indexes; Uber H3 indexing for density analysis.
 
----
+### Software Developer (internship) — BEST S.A.
+*August 2025 – August 2026 · Gdynia*
 
-### [ForgeEye](https://github.com/Tassadar-private/ForgeEye)
-*Flutter · FastAPI · Python · PostgreSQL · ONNX Runtime · Google Vision API · Gemini API · GCP · Docker*
-
-A mobile application that helps users dispose of or resell items responsibly. The user photographs an object; a hybrid ML pipeline classifies it (Google Vision API as teacher, EfficientNet-B0 ONNX model as student), estimates its condition, and surfaces the nearest suitable disposal point using haversine geospatial matching. For reusable items, the Gemini API generates a Polish Allegro/OLX listing. The teacher/student architecture automatically collects Vision API labels as training data, enables side-by-side accuracy comparison, and graduates to zero-cost local inference once the ONNX model is ready. PySpark analytics aggregate scan data to Parquet. Dockerized with GitHub Actions CI (ruff, pytest, flutter analyze).
-
----
-
-## Professional Experience
-
-**BEST S.A. — Intern, Real Estate Division** *(Aug 2025 – Apr 2026)*
-
-Developing internal Python tooling to automate data workflows across the department. Work includes Excel automation with Pandas and OpenPyXL, web scraping with Requests and BeautifulSoup, integration with TERYT (TERC/SIMC) geographic registers, and desktop utilities built with Tkinter and argparse.
+- Built and operated an automated **ETL pipeline** in production: a valuation that took 2–5 hours by hand now covers 5,000 records in ~10 minutes.
+- Orchestration with **Apache Airflow** DAGs — scheduling, task dependencies, retries and failure handling.
+- Data-quality layer: standardisation against the national TERYT registry, legacy-to-current code mapping, outlier filtering.
+- External REST API integration with local caching; PostgreSQL and MySQL.
+- **39 pytest tests** and a GitHub Actions CI pipeline running on every push.
 
 ---
 
-## Tech Stack
+## Projects in this repository
 
-**Languages & Frameworks:** Python, Django, FastAPI, HTMX, Flutter (Dart)
+### [ForgeEye](https://github.com/Tassadar-private/ForgeEye) — intelligent item disposal & resale app
+`Flutter` `FastAPI` `Python` `PostgreSQL` `ONNX Runtime` `Google Vision API` `Gemini API` `PySpark` `GCP` `Docker`
 
-**Data & Databases:** PostgreSQL, MySQL, Redis, Pandas, NumPy, OpenPyXL
+A mobile app that photographs an item, classifies it, scores its condition and points the user to the nearest suitable disposal site — or generates a ready-to-publish Allegro/OLX listing for reusable items.
+- **Teacher/student ML pipeline:** Google Vision API classifies and collects labelled training data; an EfficientNet-B0 model exported to **ONNX Runtime** runs locally at zero per-request cost. A hybrid mode runs both in parallel and logs accuracy, so the student graduates only once it's ready.
+- Nearest disposal point via haversine geospatial matching; Gemini API for listing generation.
+- Async FastAPI backend (SQLAlchemy 2, Alembic), PySpark analytics to Parquet, GitHub Actions CI with ruff, pytest and flutter analyze.
 
-**ML & AI:** ONNX Runtime (EfficientNet-B0), Google Vision API, Gemini API
+### [Vulkaris Forge](https://github.com/Tassadar-private/VulkarisForge_V2) — personal life management system
+`Python` `Django` `HTMX` `PostgreSQL` `Celery` `Redis` `Playwright` `GCP` `Cloud Build`
 
-**Infrastructure & DevOps:** GCP (Cloud Run, Cloud SQL, Memorystore, Cloud Storage, Cloud Build), Docker, GitHub Actions CI, Celery
-
-**Tooling:** Git, GitHub, Playwright, BeautifulSoup, Requests, PySpark, argparse, Tkinter
+A full-stack platform consolidating seven modules — calendar, inventory, fitness, macronutrient planning, recipes, shopping lists and property/vehicle search — into one system.
+- **Meal-planning engine** that matches recipes to daily macronutrient targets.
+- **Inventory shortage detection** with automated notifications when stock drops below thresholds.
+- **Playwright scraper** continuously monitoring real estate and automotive listings against user-defined filters.
+- Background work (notifications, scraping, scheduled refresh) on **Celery workers** with Redis; server-rendered UI with HTMX.
+- Containerised and deployed on **GCP**: Cloud Run, Cloud SQL, Memorystore, CI/CD through Cloud Build.
 
 ---
 
-## Education & Certification
+## Skills
 
-**Bachelor of Engineering in Computer Science** — Polish-Japanese Academy of Information Technology, 2025 – est. 2029 (Weekend Studies)
-
-**[PCEP — Certified Entry-Level Python Programmer](https://pythoninstitute.org/pcep)** — OpenEDG Python Institute, February 2024
+| Area | Technologies |
+|---|---|
+| **Languages** | Python (primary), SQL |
+| **ML & Data** | scikit-learn, pandas, NumPy, TensorFlow/Keras (basics), PySpark, Apache Airflow, ETL/ELT |
+| **Backend** | FastAPI, Django, Flask, SQLAlchemy, Alembic, asyncpg, REST API design, HTMX |
+| **Databases & queues** | PostgreSQL, PostGIS, MySQL, pgvector, Redis, Celery |
+| **Cloud & Infra** | AWS (ECS Fargate, S3, IAM), GCP (Cloud Run, Cloud SQL, Memorystore, Cloud Build), Docker, Kubernetes (k3s), Terraform, Linux |
+| **Engineering** | Git, GitHub Actions, pytest, ruff, CI/CD, code review, Playwright |
+| **Mobile** | Flutter (Dart) |
+| **AI / LLM** | RAG, embeddings, prompt engineering, Model Context Protocol (MCP), LLM APIs |
+| **AI-assisted development** | GitHub Copilot (daily, commercially), Claude Code (own projects) |
 
 ---
+
+## Education
+
+**B.Eng. Computer Science** — Polish-Japanese Academy of Information Technology (PJATK)
+2025 – expected 2029 · weekend programme, available full-time on weekdays
+
+## Certifications
+
+**PCEP** — Certified Entry-Level Python Programmer
 
 ## Languages
 
-English (B2) · German (B2) · Polish (Native)
+Polish — native · English — C1
+</file_text>
