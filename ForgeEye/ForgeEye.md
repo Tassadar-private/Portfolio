@@ -2,7 +2,7 @@
 
 > A mobile application that uses a hybrid ML pipeline (Vision API teacher + ONNX student) to identify objects, assess their condition, and guide users toward responsible disposal or resale.
 
-**Repository:** https://github.com/Tassadar-private/ForgeEye
+**Repository:** https://github.com/Tassadar-private/Forge_Eye
 
 ---
 
@@ -43,7 +43,7 @@ The project is built around a teacher/student ML architecture that transitions f
 | Backend | Python 3.11, FastAPI, SQLAlchemy 2 (async), Alembic |
 | Database | PostgreSQL 16 |
 | ML / Vision | ONNX Runtime (EfficientNet-B0), Google Cloud Vision API |
-| AI Generation | Gemini 1.5 Flash |
+| AI Generation | Gemini (Vertex AI) |
 | Analytics | PySpark 3.5, Python + psycopg2 |
 | Storage | Google Cloud Storage |
 | Infrastructure | Docker Compose, GitHub Actions CI (ruff, pytest, flutter analyze) |
@@ -91,4 +91,4 @@ Responsible waste management is a genuine problem of awareness and convenience â
 
 ## Status
 
-In active development. Vision API integration, ONNX inference pipeline, hybrid mode with training data collection, PySpark analytics, and GitHub Actions CI are all functional. Next: fine-tune on collected data and graduate to ONNX-only mode.
+Vision API integration, training data collection, hybrid mode, PySpark analytics and GitHub Actions CI are all functional. The student model trained on auto-labelled data now serves inference through ONNX Runtime at zero API cost, keeping images on the machine.
